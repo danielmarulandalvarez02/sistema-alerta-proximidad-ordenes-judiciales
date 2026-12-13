@@ -256,3 +256,31 @@ Quedan pendientes las pruebas de persistencia después de reiniciar el servidor 
 
 
 
+
+## 10. Instrucciones para continuar el desarrollo
+
+El Integrante 3 puede clonar el repositorio y desarrollar el frontend de manera independiente.
+
+Para descargar el proyecto:
+
+    git clone https://github.com/danielmarulandalvarez02/sistema-alerta-proximidad-ordenes-judiciales.git
+
+Para instalar las dependencias del backend:
+
+    cd sistema-alerta-proximidad-ordenes-judiciales/backend
+    python -m pip install -r requirements.txt
+
+Para iniciar el servidor:
+
+    python run.py
+
+La API utiliza el puerto 5000.
+
+Para las pruebas locales, la dirección base es:
+
+    http://127.0.0.1:5000/api
+
+La integración y las pruebas de comunicación entre frontend y backend quedan pendientes de realizar en un entorno donde ambos componentes puedan ejecutarse y comunicarse.
+
+El frontend puede avanzar utilizando datos simulados mientras se prepara dicha integración.
+

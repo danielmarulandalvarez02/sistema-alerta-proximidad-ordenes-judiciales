@@ -1,4 +1,5 @@
-from flask import Flask, jsonify
+﻿from flask import Flask, jsonify
+from flask_cors import CORS
 
 from .database import inicializar_bd
 from .rutas.personas_protegidas import personas_protegidas_bp
@@ -15,6 +16,8 @@ from .rutas.ubicaciones import ubicaciones_bp
 def crear_app():
     app = Flask(__name__)
 
+    CORS(app, resources={r"/api/*": {"origins": "*"}})
+
     inicializar_bd()
 
     app.register_blueprint(personas_protegidas_bp)
@@ -26,7 +29,6 @@ def crear_app():
     app.register_blueprint(zonas_bp)
     app.register_blueprint(distancias_bp)
     app.register_blueprint(ubicaciones_bp)
-
 
     @app.route("/", methods=["GET"])
     def inicio():
@@ -43,4 +45,3 @@ def crear_app():
         })
 
     return app
-
