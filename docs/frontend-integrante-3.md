@@ -82,8 +82,8 @@ identificadores enviados como números enteros; coordenadas como números.
 
 ### 6. Mapa (SCRUM-23)
 
-- **Ubicaciones simuladas:** marcador circular naranja.
-- **Zonas de protección:** marcador en rombo azul con la letra "Z".
+- **Persona restringida (ubicaciones simuladas):** marcador circular rojo con la letra "R".
+- **Persona protegida (zonas de protección):** marcador en rombo verde con la letra "P"; el popup muestra el nombre de la persona protegida, obtenido de la orden asociada (`GET /api/ordenes`).
 - Al hacer clic en un marcador se muestra su información (persona, coordenadas y fecha; o nombre, orden, coordenadas y distancia de alerta).
 - Las zonas se representan como **puntos**, igual que en el backend. No se dibujan círculos ni polígonos.
 - Si la API no responde se muestra un mensaje en rojo sobre el mapa; si no carga la librería o el mapa base se informa al usuario.
@@ -132,8 +132,8 @@ Registrar el resultado y una captura de pantalla de cada prueba en `docs/evidenc
 | 7 | Registrar zona | Zonas → Registrar zona | Notificación 201; zona en la tabla | OK – 201, zona ID 5 – `prueba-07` |
 | 8 | Configurar distancia | Zonas → Distancia → metros | Notificación 200; tabla muestra la distancia | OK – 200, 350 m – `prueba-08` |
 | 9 | Registrar ubicación | Ubicaciones → formulario | Notificación 201; ubicación en la tabla | OK – 201, ubicación ID 6 – `prueba-09` |
-| 10 | Ubicación en el mapa | Mapa | Marcador naranja en las coordenadas registradas | OK – `prueba-10-11` |
-| 11 | Zona en el mapa | Mapa | Marcador azul "Z" en las coordenadas registradas | OK – `prueba-10-11` |
+| 10 | Ubicación en el mapa | Mapa | Marcador rojo "R" (persona restringida) en las coordenadas registradas | OK – `prueba-10-11` |
+| 11 | Zona en el mapa | Mapa | Marcador verde "P" (persona protegida) en las coordenadas registradas | OK – `prueba-10-11` |
 | 12 | Datos coinciden | Clic en los marcadores y comparar con las tablas | Mismos datos que el backend | OK – popups iguales a la API – `prueba-12a`, `prueba-12b` |
 | 13 | Errores | a) Persona con identificación repetida; b) Fecha fin anterior a inicio; c) Apagar el backend y abrir Mapa | a) 409; b) mensaje de datos inválidos; c) "API sin conexión" y mensaje rojo en el mapa | OK – a) 409; b) "Datos inválidos"; c) "API sin conexión" – `prueba-13a/b/c` |
 
