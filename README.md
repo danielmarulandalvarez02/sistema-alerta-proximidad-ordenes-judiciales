@@ -1,259 +1,146 @@
-# \# Sistema de Alerta de Proximidad para Ã“rdenes Judiciales de Alejamiento
+Sistema de Alerta de Proximidad para Órdenes Judiciales de Alejamiento
 
-#
+## 1. Descripción del proyecto
 
-# \## 1. DescripciÃ³n del proyecto
+Prototipo de un sistema de software orientado al registro y seguimiento simulado de personas protegidas, personas sujetas a restricciones y órdenes judiciales de alejamiento.
 
-#
+El sistema permite gestionar información simulada, configurar zonas y distancias de protección, registrar ubicaciones y visualizar información geográfica mediante un mapa interactivo.
 
-# Prototipo de un sistema de software orientado al registro y seguimiento simulado de personas protegidas, personas sujetas a restricciones y Ã³rdenes judiciales de alejamiento.
+El proyecto tiene fines académicos y utiliza datos y ubicaciones simuladas.
 
-#
+## 2. Objetivo del proyecto
 
-# El sistema permite gestionar informaciÃ³n simulada, configurar zonas y distancias de protecciÃ³n, registrar ubicaciones y visualizar informaciÃ³n geogrÃ¡fica mediante un mapa interactivo.
+Desarrollar un prototipo funcional que permita representar la gestión de órdenes judiciales de alejamiento y visualizar ubicaciones simuladas de personas protegidas y restringidas, como apoyo a la identificación de posibles situaciones de proximidad.
 
-#
+## 3. Tecnologías utilizadas
 
-# El proyecto tiene fines acadÃ©micos y utiliza datos y ubicaciones simuladas.
+- Python 3.13
+- Flask 3.1
+- SQLite
+- API REST
+- JSON
+- HTML5
+- CSS3
+- JavaScript
+- Leaflet
+- OpenStreetMap
+- Git y GitHub
+- Jira para la gestión del proyecto
 
-#
+## 4. Funcionalidades implementadas
 
-# \## 2. Objetivo del proyecto
+- Registro, consulta, actualización y eliminación de personas.
+- Gestión de personas protegidas y personas sujetas a restricciones.
+- Creación y actualización de órdenes judiciales simuladas.
+- Actualización del estado de las órdenes.
+- Registro y gestión de zonas de protección.
+- Configuración y almacenamiento de distancias de alerta.
+- Registro de ubicaciones simuladas.
+- Visualización de ubicaciones mediante un mapa interactivo.
+- Integración entre el frontend y el backend mediante una API REST.
 
-#
+## 5. Pruebas realizadas
 
-# Desarrollar un prototipo funcional que permita representar la gestiÃ³n de Ã³rdenes judiciales de alejamiento y visualizar ubicaciones simuladas de personas protegidas y restringidas, como apoyo a la identificaciÃ³n de posibles situaciones de proximidad.
+Se realizaron pruebas de integración y pruebas manuales de las funcionalidades del prototipo.
 
-#
+**Resultados:**
+- 13 de 13 pruebas automatizadas de integración aprobadas.
+- Pruebas manuales de las funcionalidades de la interfaz.
+- Verificación de la comunicación entre el frontend y el backend.
+- Comprobación de las operaciones de gestión de información.
 
-# \## 3. TecnologÃ­as utilizadas
+## 6. Funcionalidades pendientes y limitaciones
 
-#
+El prototipo tiene algunas funcionalidades que no fueron desarrolladas durante el alcance del Sprint 1:
 
-# \- \*\*Backend:\*\* Python 3.13 y Flask.
+- No cuenta con un motor automático que genere alertas cuando una persona se encuentre cerca de otra.
+- Las distancias de alerta se almacenan, pero todavía no se utilizan para generar alertas automáticas.
+- No cuenta con autenticación ni autorización de usuarios.
+- Las zonas se representan mediante puntos y no mediante polígonos o áreas geográficas.
+- La búsqueda de órdenes no dispone de filtros avanzados implementados en el servidor.
+- El mapa requiere conexión a Internet para cargar los recursos de Leaflet y OpenStreetMap.
 
-# \- \*\*Base de datos:\*\* SQLite.
+Estas limitaciones se reconocen como oportunidades de mejora para futuras etapas del proyecto.
 
-# \- \*\*API:\*\* REST con intercambio de informaciÃ³n JSON.
+## 7. Instalación y ejecución
 
-# \- \*\*Frontend:\*\* HTML, CSS y JavaScript.
+### Requisitos
 
-# \- \*\*Mapa:\*\* Leaflet y OpenStreetMap.
+- Python 3.13 instalado.
+- Conexión a Internet para visualizar el mapa.
 
-# \- \*\*Pruebas:\*\* pruebas automatizadas de integraciÃ³n y pruebas manuales.
+### Ejecutar el backend
 
-# \- \*\*GestiÃ³n del proyecto:\*\* Jira.
+Abrir una terminal y ejecutar:
 
-# \- \*\*Control de versiones:\*\* Git y GitHub.
+powershell
+cd backend
+python -m pip install -r requirements.txt
+python run.py
 
-#
+El backend estará disponible en:
 
-# \## 4. Funcionalidades implementadas
+http://127.0.0.1:5000/api
 
-#
+### Ejecutar el frontend
 
-# El prototipo cuenta con las siguientes funcionalidades:
+Abrir una segunda terminal y ejecutar:
 
-#
+powershell
+cd frontend
+python -m http.server 8080
 
-# \- Registro y consulta de personas protegidas.
 
-# \- Registro y consulta de personas sujetas a restricciones.
+Abrir el navegador en:
 
-# \- CreaciÃ³n, consulta y actualizaciÃ³n de Ã³rdenes de alejamiento simuladas.
+`http://localhost:8080`
 
-# \- GestiÃ³n del estado de las Ã³rdenes.
+## 8. Estructura del proyecto
 
-# \- Registro de zonas de protecciÃ³n simuladas.
-
-# \- ConfiguraciÃ³n y almacenamiento de distancias de alerta.
-
-# \- Registro y consulta de ubicaciones simuladas.
-
-# \- VisualizaciÃ³n de ubicaciones y zonas en un mapa interactivo.
-
-# \- Consulta e integraciÃ³n de informaciÃ³n entre el frontend y el backend.
-
-#
-
-# \## 5. Resultados de las pruebas
-
-#
-
-# Se documentaron \*\*13 de 13 pruebas automatizadas de integraciÃ³n satisfactorias\*\*.
-
-#
-
-# TambiÃ©n se realizaron pruebas manuales de las funcionalidades principales del frontend, incluyendo el registro y consulta de informaciÃ³n, la gestiÃ³n de Ã³rdenes y la visualizaciÃ³n de ubicaciones en el mapa.
-
-#
-
-# Las evidencias de las pruebas se encuentran en la carpeta `docs`.
-
-#
-
-# \## 6. Funcionalidades pendientes y limitaciones
-
-#
-
-# El prototipo presenta las siguientes limitaciones que deben tenerse en cuenta:
-
-#
-
-# \- No cuenta con un motor automÃ¡tico que genere alertas cuando las personas se aproximan.
-
-# \- Las distancias de alerta se configuran y almacenan, pero todavÃ­a no se utilizan para generar alertas automÃ¡ticas.
-
-# \- No se ha implementado autenticaciÃ³n ni autorizaciÃ³n de usuarios.
-
-# \- Las zonas de protecciÃ³n se representan mediante puntos geogrÃ¡ficos y no mediante polÃ­gonos o Ã¡reas delimitadas.
-
-# \- La consulta de Ã³rdenes no dispone de filtros avanzados implementados en el servidor.
-
-# \- La visualizaciÃ³n del mapa requiere conexiÃ³n a Internet para cargar los recursos externos de Leaflet y OpenStreetMap.
-
-#
-
-# Estas funcionalidades podrÃ¡n desarrollarse en futuras etapas del proyecto.
-
-#
-
-# \## 7. EjecuciÃ³n local
-
-#
-
-# \### Requisitos
-
-#
-
-# \- Python 3.13.
-
-# \- pip.
-
-# \- Navegador web.
-
-# \- ConexiÃ³n a Internet para cargar los recursos del mapa.
-
-#
-
-# \### Ejecutar el backend
-
-#
-
-# Desde una terminal:
-
-#
-
-# ```powershell
-
-# cd backend
-
-# python -m pip install -r requirements.txt
-
-# python run.py
-
-# ```
-
-#
-
-# El backend estarÃ¡ disponible en:
-
-#
-
-# `http://127.0.0.1:5000/api`
-
-#
-
-# \### Ejecutar el frontend
-
-#
-
-# Abrir una segunda terminal:
-
-#
-
-# ```powershell
-
-# cd frontend
-
-# python -m http.server 8080
-
-# ```
-
-#
-
-# Abrir en el navegador:
-
-#
-
-# `http://localhost:8080`
-
-#
-
-# Es necesario mantener ambas terminales abiertas mientras se utiliza el prototipo.
-
-#
-
-# \## 8. Estructura del repositorio
-
-#
-
-# ```text
-
-# sistema-alerta-proximidad-ordenes-judiciales/
-
-# â”‚
-
-# â”œâ”€â”€ backend/       # API REST y lÃ³gica del sistema
-
-# â”œâ”€â”€ frontend/      # Interfaz web y mapa interactivo
-
-# â”œâ”€â”€ docs/          # DocumentaciÃ³n y evidencias
-
-# â”œâ”€â”€ scripts/       # Scripts auxiliares
-
-# â”œâ”€â”€ tests/         # Pruebas del proyecto
-
-# â”œâ”€â”€ README.md
-
-# â””â”€â”€ pytest.ini
-
-# ```
-
-#
-
-# \## 9. GestiÃ³n del Sprint 1
-
-#
-
-# El Sprint 1 contemplÃ³ 10 historias de usuario, equivalentes a 74 puntos de historia.
-
-#
-
-# \- Historias comprometidas: 10.
-
-# \- Historias terminadas: 10.
-
-# \- Puntos comprometidos: 74.
-
-# \- Puntos completados: 74.
-
-#
-
-# La sÃ­ntesis del Sprint, con sus resultados, dificultades y conclusiones de retrospectiva, se encuentra en:
-
-#
-
-# \[`docs/sintesis-sprint-1.md`](docs/sintesis-sprint-1.md)
-
-#
-
-# \## 10. Alcance acadÃ©mico
-
-#
-
-# Este proyecto corresponde a un prototipo acadÃ©mico. No constituye un sistema de monitoreo judicial real ni utiliza informaciÃ³n personal o ubicaciones reales de personas.
-
-#
-
-# Su propÃ³sito es demostrar la integraciÃ³n de una aplicaciÃ³n web, una API REST, una base de datos y un mapa interactivo mediante informaciÃ³n simulada.
+text
+sistema-alerta-proximidad-ordenes-judiciales/
+│
+├── backend/
+│   ├── run.py
+│   └── ...
+│
+├── frontend/
+│   ├── index.html
+│   ├── css/
+│   └── js/
+│
+├── docs/
+│   └── sintesis-sprint-1.md
+│
+├── scripts/
+├── tests/
+└── README.md
+```
+
+## 9. Gestión del proyecto - Sprint 1
+
+Durante el Sprint 1 se trabajó en el desarrollo e integración de las funcionalidades principales del prototipo.
+
+- Historias de usuario comprometidas: 10.
+- Historias de usuario completadas: 10.
+- Puntos de historia comprometidos: 74.
+- Puntos de historia completados: 74.
+
+La síntesis del Sprint 1, con sus resultados, dificultades y retrospectiva, se encuentra en:
+
+docs/sintesis-sprint-1.md
+
+## 10. Alcance académico
+
+Este proyecto es un prototipo académico. Utiliza información, personas y ubicaciones simuladas, por lo que no constituye un sistema de vigilancia real ni debe utilizarse para tomar decisiones judiciales o de seguridad.
+
+El desarrollo representa una primera etapa funcional sobre la cual se pueden implementar nuevas características en futuras versiones.
+
+---
+
+**Integrantes:**
+Marlon Mosquera
+Maria Fernanda Gomez
+Daniel Alejandro Marulanda
+
+**Repositorio:** https://github.com/danielmarulandalvarez02/sistema-alerta-proximidad-ordenes-judiciales
