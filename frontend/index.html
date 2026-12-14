@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Alerta de Proximidad – Órdenes Judiciales</title>
+
+  <!-- Leaflet (mapa). Requiere conexión a Internet para la librería y las teselas del mapa. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<aside class="barra-lateral">
+  <div class="marca">
+    <span class="marca-icono">⚖</span>
+    <div>
+      <strong>Alerta de Proximidad</strong>
+      <small>Prototipo – datos simulados</small>
+    </div>
+  </div>
+
+  <nav>
+    <button class="nav-item activo" data-seccion="inicio">Inicio</button>
+    <button class="nav-item" data-seccion="personas">Personas</button>
+    <button class="nav-item" data-seccion="ordenes">Órdenes</button>
+    <button class="nav-item" data-seccion="zonas">Zonas y distancias</button>
+    <button class="nav-item" data-seccion="ubicaciones">Ubicaciones</button>
+    <button class="nav-item" data-seccion="mapa">Mapa</button>
+  </nav>
+
+  <div class="estado-api">
+    <span id="indicador-api" class="punto punto-gris"></span>
+    <span id="texto-api">Verificando API…</span>
+  </div>
+</aside>
+
+<main class="contenido">
+
+  <!-- ===================== INICIO ===================== -->
+  <section id="seccion-inicio" class="seccion activa">
+    <header class="encabezado">
+      <h1>Panel general</h1>
+      <p>Resumen de los registros almacenados en el backend.</p>
+    </header>
+
+    <div class="tarjetas-resumen">
+      <div class="tarjeta-resumen"><span id="total-protegidas">–</span><small>Personas protegidas</small></div>
+      <div class="tarjeta-resumen"><span id="total-restringidas">–</span><small>Personas restringidas</small></div>
+      <div class="tarjeta-resumen"><span id="total-ordenes">–</span><small>Órdenes</small></div>
+      <div class="tarjeta-resumen"><span id="total-zonas">–</span><small>Zonas de protección</small></div>
+      <div class="tarjeta-resumen"><span id="total-ubicaciones">–</span><small>Ubicaciones simuladas</small></div>
+    </div>
+
+    <div class="panel">
+      <h2>Conexión con el backend</h2>
+      <p class="ayuda">Si el backend se ejecuta en otro computador, escribe aquí su dirección IP (por ejemplo <code>http://192.168.1.20:5000/api</code>). No uses 127.0.0.1 entre dos computadores distintos.</p>
+      <form id="form-config" class="fila-form">
+        <label>Dirección base de la API
+          <input type="url" id="campo-api" required>
+        </label>
+        <button type="submit" class="btn">Guardar y probar</button>
+        <button type="button" id="btn-api-defecto" class="btn btn-secundario">Restablecer</button>
+      </form>
+    </div>
+
+    <div class="panel aviso">
+      <h2>Limitaciones actuales del prototipo</h2>
+      <ul>
+        <li>No hay autenticación ni autorización de usuarios.</li>
+        <li>No existe un motor de alertas automáticas de proximidad; cambiar el estado de una orden no activa ni desactiva alertas.</li>
+        <li>Las zonas de protección son puntos geográficos (no polígonos ni áreas).</li>
+        <li>La distancia de alerta se almacena, pero todavía no se usa para generar alertas.</li>
+        <li>Todos los datos deben ser ficticios.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== PERSONAS ===================== -->
+  <section id="seccion-personas" class="seccion">
+    <header class="encabezado">
+      <h1>Personas</h1>
+      <p>Consulta y registro de personas protegidas y restringidas.</p>
+    </header>
+
+    <div class="pestanas">
+      <button class="pestana activa" data-tipo="protegidas">Protegidas</button>
+      <button class="pestana" data-tipo="restringidas">Restringidas</button>
+    </div>
+
+    <div class="rejilla-2">
+      <div class="panel">
+        <div class="titulo-panel">
+          <h2 id="titulo-lista-personas">Personas protegidas</h2>
+          <input type="search" class="buscador" id="buscar-personas" placeholder="Buscar…">
+        </div>
+        <div class="tabla-contenedor">
+          <table>
+            <thead><tr><th>ID</th><th>Identificación</th><th>Nombres</th><th>Apellidos</th></tr></thead>
+            <tbody id="tabla-personas"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 id="titulo-form-personas">Registrar persona protegida</h2>
+        <form id="form-persona" class="form-vertical">
+          <label>Tipo de persona
+            <select id="persona-tipo">
+              <option value="protegidas">Protegida</option>
+              <option value="restringidas">Restringida</option>
+            </select>
+          </label>
+          <label>Identificación <input id="persona-identificacion" required maxlength="40" placeholder="Ej.: FIC-1001"></label>
+          <label>Nombres <input id="persona-nombres" required maxlength="80"></label>
+          <label>Apellidos <input id="persona-apellidos" required maxlength="80"></label>
+          <button type="submit" class="btn">Registrar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ÓRDENES ===================== -->
+  <section id="seccion-ordenes" class="seccion">
+    <header class="encabezado">
+      <h1>Órdenes judiciales simuladas</h1>
+      <p>Consulta, creación, actualización y cambio de estado.</p>
+    </header>
+
+    <div class="panel">
+      <div class="titulo-panel">
+        <h2>Órdenes registradas</h2>
+        <div class="acciones">
+          <input type="search" class="buscador" id="buscar-ordenes" placeholder="Buscar…">
+          <button class="btn" id="btn-nueva-orden">+ Nueva orden</button>
+        </div>
+      </div>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Código</th><th>Persona protegida</th><th>Persona restringida</th><th>Inicio</th><th>Fin</th><th>Estado</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tabla-ordenes"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ZONAS ===================== -->
+  <section id="seccion-zonas" class="seccion">
+    <header class="encabezado">
+      <h1>Zonas de protección y distancias</h1>
+      <p>Las zonas se almacenan como puntos geográficos asociados a una orden.</p>
+    </header>
+
+    <div class="rejilla-2">
+      <div class="panel">
+        <div class="titulo-panel">
+          <h2>Zonas registradas</h2>
+          <input type="search" class="buscador" id="buscar-zonas" placeholder="Buscar…">
+        </div>
+        <div class="tabla-contenedor">
+          <table>
+            <thead><tr><th>ID</th><th>Nombre</th><th>Orden</th><th>Latitud</th><th>Longitud</th><th>Distancia alerta</th><th></th></tr></thead>
+            <tbody id="tabla-zonas"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2>Registrar zona</h2>
+          <form id="form-zona" class="form-vertical">
+            <label>Nombre <input id="zona-nombre" required maxlength="100" placeholder="Ej.: Zona ficticia residencia"></label>
+            <label>Orden asociada <select id="zona-orden" required></select></label>
+            <div class="fila-2">
+              <label>Latitud <input id="zona-latitud" type="number" step="any" min="-90" max="90" required></label>
+              <label>Longitud <input id="zona-longitud" type="number" step="any" min="-180" max="180" required></label>
+            </div>
+            <p class="ayuda">Consejo: en la sección Mapa puedes hacer clic para tomar coordenadas.</p>
+            <button type="submit" class="btn">Registrar zona</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Configurar distancia de alerta</h2>
+          <form id="form-distancia" class="form-vertical">
+            <label>Zona <select id="distancia-zona" required></select></label>
+            <label>Distancia (metros) <input id="distancia-metros" type="number" step="any" min="0.01" required placeholder="Ej.: 500"></label>
+            <p id="distancia-actual" class="ayuda"></p>
+            <button type="submit" class="btn">Guardar distancia</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== UBICACIONES ===================== -->
+  <section id="seccion-ubicaciones" class="seccion">
+    <header class="encabezado">
+      <h1>Ubicaciones simuladas</h1>
+      <p>Ubicaciones registradas para las personas restringidas.</p>
+    </header>
+
+    <div class="rejilla-2">
+      <div class="panel">
+        <div class="titulo-panel">
+          <h2>Ubicaciones registradas</h2>
+          <input type="search" class="buscador" id="buscar-ubicaciones" placeholder="Buscar…">
+        </div>
+        <div class="tabla-contenedor">
+          <table>
+            <thead><tr><th>ID</th><th>Persona restringida</th><th>Latitud</th><th>Longitud</th><th>Fecha y hora</th><th></th></tr></thead>
+            <tbody id="tabla-ubicaciones"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Registrar ubicación simulada</h2>
+        <form id="form-ubicacion" class="form-vertical">
+          <label>Persona restringida <select id="ubicacion-persona" required></select></label>
+          <div class="fila-2">
+            <label>Latitud <input id="ubicacion-latitud" type="number" step="any" min="-90" max="90" required></label>
+            <label>Longitud <input id="ubicacion-longitud" type="number" step="any" min="-180" max="180" required></label>
+          </div>
+          <label>Fecha y hora <input id="ubicacion-fecha" type="datetime-local" step="1" required></label>
+          <p class="ayuda">Consejo: en la sección Mapa puedes hacer clic para tomar coordenadas.</p>
+          <button type="submit" class="btn">Registrar ubicación</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MAPA ===================== -->
+  <section id="seccion-mapa" class="seccion">
+    <header class="encabezado">
+      <h1>Mapa de ubicaciones y zonas</h1>
+      <p>Datos obtenidos de <code>GET /api/ubicaciones</code> y <code>GET /api/zonas</code>.</p>
+    </header>
+
+    <div class="panel">
+      <div class="barra-mapa">
+        <div class="leyenda">
+          <span><i class="icono-leyenda icono-ubicacion"></i> Ubicación simulada</span>
+          <span><i class="icono-leyenda icono-zona"></i> Zona de protección (punto)</span>
+        </div>
+        <div class="acciones">
+          <label class="check"><input type="checkbox" id="ver-ubicaciones" checked> Ubicaciones</label>
+          <label class="check"><input type="checkbox" id="ver-zonas" checked> Zonas</label>
+          <label class="check"><input type="checkbox" id="auto-actualizar"> Actualizar cada 15 s</label>
+          <button class="btn" id="btn-actualizar-mapa">↻ Actualizar</button>
+        </div>
+      </div>
+      <div id="mensaje-mapa" class="mensaje-mapa oculto"></div>
+      <div id="mapa"></div>
+      <p class="ayuda" id="resumen-mapa"></p>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== MODAL ===================== -->
+<div id="modal" class="modal oculto" role="dialog" aria-modal="true">
+  <div class="modal-caja">
+    <div class="modal-cabecera">
+      <h2 id="modal-titulo"></h2>
+      <button class="cerrar" id="modal-cerrar" aria-label="Cerrar">×</button>
+    </div>
+    <div id="modal-cuerpo"></div>
+  </div>
+</div>
+
+<div id="notificaciones"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/personas.js"></script>
+<script src="js/ordenes.js"></script>
+<script src="js/zonas.js"></script>
+<script src="js/ubicaciones.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

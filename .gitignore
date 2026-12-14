@@ -16,3 +16,8 @@ venv/
 # Archivos del sistema
 .DS_Store
 Thumbs.db
+
+# Archivos de configuracion de Claude Code
+CLAUDE.md
+CLAUDE.local.md
+.claude/
