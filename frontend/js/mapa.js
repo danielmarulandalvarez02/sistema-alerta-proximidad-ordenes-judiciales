@@ -1,7 +1,10 @@
 /*
  * Mapa (SCRUM-23): muestra las ubicaciones simuladas (GET /api/ubicaciones)
  * y las zonas de protección (GET /api/zonas) con marcadores diferentes.
+ * Colores: rojo = persona restringida (sus ubicaciones simuladas);
+ *          verde = persona protegida (sus zonas de protección, vía la orden).
  * Las zonas se dibujan como PUNTOS, porque así las almacena el backend.
+ * La persona protegida de cada zona se obtiene de GET /api/ordenes (zona.orden_id).
  */
 
 const Mapa = {
@@ -65,16 +68,17 @@ const Mapa = {
   },
 
   iconoUbicacion() {
-    return L.divIcon({ className: "", html: '<div class="marcador-ubicacion"></div>', iconSize: [20, 20], iconAnchor: [10, 10], popupAnchor: [0, -10] });
+    return L.divIcon({ className: "", html: '<div class="marcador-ubicacion">R</div>', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -11] });
   },
 
   iconoZona() {
-    return L.divIcon({ className: "", html: '<div class="marcador-zona"><span>Z</span></div>', iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -14] });
+    return L.divIcon({ className: "", html: '<div class="marcador-zona"><span>P</span></div>', iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -14] });
   },
 
   popupUbicacion(u) {
     return `
       <div class="popup">
+        <span class="etiqueta-tipo etiqueta-restringida">Persona restringida</span>
         <h3>Ubicación simulada #${esc(u.id)}</h3>
         <table>
           <tr><td>Persona restringida</td><td>${esc(nombreCompleto(u.nombres, u.apellidos))}</td></tr>
@@ -86,13 +90,15 @@ const Mapa = {
       </div>`;
   },
 
-  popupZona(z, distancia) {
+  popupZona(z, distancia, orden) {
     const textoDistancia = distancia === undefined ? "No disponible"
       : distancia === null ? "Sin configurar" : `${distancia} m`;
     return `
       <div class="popup">
+        <span class="etiqueta-tipo etiqueta-protegida">Persona protegida</span>
         <h3>Zona de protección #${esc(z.id)}</h3>
         <table>
+          <tr><td>Persona protegida</td><td>${esc(orden ? nombreCompleto(orden.nombres_protegida, orden.apellidos_protegida) : "No disponible")}</td></tr>
           <tr><td>Nombre</td><td>${esc(z.nombre)}</td></tr>
           <tr><td>Orden</td><td>${esc(z.codigo_orden)} (ID ${esc(z.orden_id)})</td></tr>
           <tr><td>Latitud</td><td>${esc(z.latitud)}</td></tr>
@@ -107,7 +113,9 @@ const Mapa = {
     if (!this.crearMapa()) return;
     setTimeout(() => this.mapa.invalidateSize(), 50);
 
-    const [resUbic, resZonas] = await Promise.allSettled([Api.listarUbicaciones(), Api.listarZonas()]);
+    const [resUbic, resZonas, resOrdenes] = await Promise.allSettled([Api.listarUbicaciones(), Api.listarZonas(), Api.listarOrdenes()]);
+    // Si falla la consulta de órdenes, las zonas se muestran igual, sin el nombre de la persona protegida.
+    const ordenes = new Map(resOrdenes.status === "fulfilled" ? resOrdenes.value.map((o) => [o.id, o]) : []);
     const errores = [];
 
     this.capaUbicaciones.clearLayers();
@@ -132,7 +140,7 @@ const Mapa = {
       const distancias = await Promise.all(resZonas.value.map((z) => distanciaDeZona(z.id).catch(() => undefined)));
       resZonas.value.forEach((z, i) => {
         const m = L.marker([z.latitud, z.longitud], { icon: this.iconoZona(), title: `Zona #${z.id}`, zIndexOffset: 500 })
-          .bindPopup(this.popupZona(z, distancias[i]));
+          .bindPopup(this.popupZona(z, distancias[i], ordenes.get(z.orden_id)));
         m.addTo(this.capaZonas);
         this.marcadores.zona.set(z.id, m);
         puntos.push([z.latitud, z.longitud]);
@@ -145,7 +153,7 @@ const Mapa = {
 
     const nU = this.marcadores.ubicacion.size, nZ = this.marcadores.zona.size;
     $("resumen-mapa").textContent =
-      `${nU} ubicación(es) y ${nZ} zona(s) mostradas. Última actualización: ${new Date().toLocaleTimeString()}. Haz clic en un marcador para ver sus datos o en el mapa para tomar coordenadas.`;
+      `${nU} ubicación(es) de personas restringidas (rojo) y ${nZ} zona(s) de personas protegidas (verde). Última actualización: ${new Date().toLocaleTimeString()}. Haz clic en un marcador para ver sus datos o en el mapa para tomar coordenadas.`;
 
     if (puntos.length && (ajustarVista || this.primeraCarga)) {
       this.mapa.fitBounds(puntos, { padding: [40, 40], maxZoom: 16 });
