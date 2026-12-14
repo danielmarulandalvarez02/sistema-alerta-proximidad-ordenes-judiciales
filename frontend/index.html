@@ -39,40 +39,81 @@
 
   <!-- ===================== INICIO ===================== -->
   <section id="seccion-inicio" class="seccion activa">
-    <header class="encabezado">
-      <h1>Panel general</h1>
-      <p>Resumen de los registros almacenados en el backend.</p>
+    <header class="hero">
+      <div class="hero-texto">
+        <span class="hero-etiqueta">Prototipo · datos simulados</span>
+        <h1>Panel general</h1>
+        <p>Resumen de los registros almacenados en el backend del sistema de alerta de proximidad.</p>
+      </div>
+      <div class="hero-lado">
+        <span class="hero-estado" id="hero-estado"><span class="punto punto-gris"></span><span id="hero-estado-texto">Verificando API…</span></span>
+        <span class="hero-fecha" id="hero-fecha"></span>
+      </div>
     </header>
 
     <div class="tarjetas-resumen">
-      <div class="tarjeta-resumen"><span id="total-protegidas">–</span><small>Personas protegidas</small></div>
-      <div class="tarjeta-resumen"><span id="total-restringidas">–</span><small>Personas restringidas</small></div>
-      <div class="tarjeta-resumen"><span id="total-ordenes">–</span><small>Órdenes</small></div>
-      <div class="tarjeta-resumen"><span id="total-zonas">–</span><small>Zonas de protección</small></div>
-      <div class="tarjeta-resumen"><span id="total-ubicaciones">–</span><small>Ubicaciones simuladas</small></div>
+      <button type="button" class="tarjeta-resumen" data-ir="personas" data-tipo="protegidas" style="--acento:#2563eb;--acento-suave:#dbeafe">
+        <span class="tarjeta-icono"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <span class="tarjeta-numero" id="total-protegidas">–</span>
+        <small>Personas protegidas</small>
+      </button>
+      <button type="button" class="tarjeta-resumen" data-ir="personas" data-tipo="restringidas" style="--acento:#dc2626;--acento-suave:#fee2e2">
+        <span class="tarjeta-icono"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M5 5l14 14"/></svg></span>
+        <span class="tarjeta-numero" id="total-restringidas">–</span>
+        <small>Personas restringidas</small>
+      </button>
+      <button type="button" class="tarjeta-resumen" data-ir="ordenes" style="--acento:#7c3aed;--acento-suave:#ede9fe">
+        <span class="tarjeta-icono"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span>
+        <span class="tarjeta-numero" id="total-ordenes">–</span>
+        <small>Órdenes</small>
+      </button>
+      <button type="button" class="tarjeta-resumen" data-ir="zonas" style="--acento:#0891b2;--acento-suave:#cffafe">
+        <span class="tarjeta-icono"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+        <span class="tarjeta-numero" id="total-zonas">–</span>
+        <small>Zonas de protección</small>
+      </button>
+      <button type="button" class="tarjeta-resumen" data-ir="ubicaciones" style="--acento:#ea580c;--acento-suave:#ffedd5">
+        <span class="tarjeta-icono"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+        <span class="tarjeta-numero" id="total-ubicaciones">–</span>
+        <small>Ubicaciones simuladas</small>
+      </button>
     </div>
 
     <div class="panel">
-      <h2>Conexión con el backend</h2>
-      <p class="ayuda">Si el backend se ejecuta en otro computador, escribe aquí su dirección IP (por ejemplo <code>http://192.168.1.20:5000/api</code>). No uses 127.0.0.1 entre dos computadores distintos.</p>
-      <form id="form-config" class="fila-form">
-        <label>Dirección base de la API
-          <input type="url" id="campo-api" required>
-        </label>
-        <button type="submit" class="btn">Guardar y probar</button>
-        <button type="button" id="btn-api-defecto" class="btn btn-secundario">Restablecer</button>
-      </form>
+      <h2>Accesos rápidos</h2>
+      <div class="accesos">
+        <button type="button" class="acceso" data-accion-rapida="persona"><span>+</span>Registrar persona</button>
+        <button type="button" class="acceso" data-accion-rapida="orden"><span>+</span>Nueva orden</button>
+        <button type="button" class="acceso" data-accion-rapida="zona"><span>+</span>Registrar zona</button>
+        <button type="button" class="acceso" data-accion-rapida="mapa"><span>➜</span>Ver mapa</button>
+      </div>
     </div>
 
-    <div class="panel aviso">
-      <h2>Limitaciones actuales del prototipo</h2>
-      <ul>
-        <li>No hay autenticación ni autorización de usuarios.</li>
-        <li>No existe un motor de alertas automáticas de proximidad; cambiar el estado de una orden no activa ni desactiva alertas.</li>
-        <li>Las zonas de protección son puntos geográficos (no polígonos ni áreas).</li>
-        <li>La distancia de alerta se almacena, pero todavía no se usa para generar alertas.</li>
-        <li>Todos los datos deben ser ficticios.</li>
-      </ul>
+    <div class="rejilla-inicio">
+      <div class="panel">
+        <h2>Conexión con el backend</h2>
+        <p class="ayuda">Si el backend se ejecuta en otro computador, escribe aquí su dirección IP (por ejemplo <code>http://192.168.1.20:5000/api</code>). No uses 127.0.0.1 entre dos computadores distintos.</p>
+        <form id="form-config" class="fila-form">
+          <label>Dirección base de la API
+            <input type="url" id="campo-api" required>
+          </label>
+          <div class="botones-config">
+            <button type="submit" class="btn">Guardar y probar</button>
+            <button type="button" id="btn-api-defecto" class="btn btn-secundario">Restablecer</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel aviso">
+        <h2>Limitaciones actuales del prototipo</h2>
+        <ul class="lista-limitaciones">
+          <li>No hay autenticación ni autorización de usuarios.</li>
+          <li>No existe un motor de alertas automáticas de proximidad; cambiar el estado de una orden no activa ni desactiva alertas.</li>
+          <li>Las zonas de protección son puntos geográficos (no polígonos ni áreas).</li>
+          <li>La distancia de alerta se almacena, pero todavía no se usa para generar alertas.</li>
+          <li>Todos los datos deben ser ficticios.</li>
+        </ul>
+      </div>
     </div>
   </section>
 

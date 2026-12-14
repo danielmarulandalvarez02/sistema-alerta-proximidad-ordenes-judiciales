@@ -27,12 +27,46 @@ const App = {
       const r = await Api.estado();
       punto.className = "punto punto-verde";
       texto.textContent = `API ${r.api} · BD ${r.base_de_datos}`;
+      this.estadoHero("punto-verde", "API conectada");
       return true;
     } catch (e) {
       punto.className = "punto punto-rojo";
       texto.textContent = "API sin conexión";
+      this.estadoHero("punto-rojo", "API sin conexión");
       return false;
     }
+  },
+
+  estadoHero(clase, texto) {
+    const chip = $("hero-estado");
+    if (!chip) return;
+    chip.querySelector(".punto").className = `punto ${clase}`;
+    $("hero-estado-texto").textContent = texto;
+  },
+
+  iniciarInicio() {
+    const fecha = $("hero-fecha");
+    if (fecha) {
+      const texto = new Date().toLocaleDateString("es-CO", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      fecha.textContent = texto.charAt(0).toUpperCase() + texto.slice(1);
+    }
+
+    const abrirPestana = (tipo) => document.querySelector(`.pestana[data-tipo="${tipo}"]`)?.click();
+    const enfocar = (id) => () => { const el = $(id); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus(); } };
+
+    document.querySelectorAll(".tarjeta-resumen[data-ir]").forEach((t) =>
+      t.addEventListener("click", () => this.irA(t.dataset.ir, t.dataset.tipo ? () => abrirPestana(t.dataset.tipo) : null))
+    );
+
+    const acciones = {
+      persona: () => this.irA("personas", enfocar("persona-identificacion")),
+      orden: () => this.irA("ordenes", () => Ordenes.abrirFormulario()),
+      zona: () => this.irA("zonas", enfocar("zona-nombre")),
+      mapa: () => this.irA("mapa")
+    };
+    document.querySelectorAll("[data-accion-rapida]").forEach((b) =>
+      b.addEventListener("click", () => acciones[b.dataset.accionRapida]?.())
+    );
   },
 
   async refrescarResumen() {
@@ -75,6 +109,7 @@ const App = {
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarModal(); });
 
     this.iniciarConfiguracion();
+    this.iniciarInicio();
     Personas.iniciar();
     Ordenes.iniciar();
     Zonas.iniciar();
