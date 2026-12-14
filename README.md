@@ -73,10 +73,11 @@ Estas limitaciones se reconocen como oportunidades de mejora para futuras etapas
 
 Abrir una terminal y ejecutar:
 
-powershell
+```powershell
 cd backend
 python -m pip install -r requirements.txt
 python run.py
+```
 
 El backend estará disponible en:
 
@@ -86,18 +87,18 @@ http://127.0.0.1:5000/api
 
 Abrir una segunda terminal y ejecutar:
 
-powershell
+```powershell
 cd frontend
 python -m http.server 8080
-
+```
 
 Abrir el navegador en:
 
-`http://localhost:8080`
+http://localhost:8080
 
 ## 8. Estructura del proyecto
 
-text
+```text
 sistema-alerta-proximidad-ordenes-judiciales/
 │
 ├── backend/
@@ -128,7 +129,7 @@ Durante el Sprint 1 se trabajó en el desarrollo e integración de las funcional
 
 La síntesis del Sprint 1, con sus resultados, dificultades y retrospectiva, se encuentra en:
 
-docs/sintesis-sprint-1.md
+`docs/sintesis-sprint-1.md`
 
 ## 10. Alcance académico
 
@@ -139,8 +140,9 @@ El desarrollo representa una primera etapa funcional sobre la cual se pueden imp
 ---
 
 **Integrantes:**
-Marlon Mosquera
-Maria Fernanda Gomez
-Daniel Alejandro Marulanda
+
+- Marlon Mosquera
+- Maria Fernanda Gomez
+- Daniel Alejandro Marulanda
 
 **Repositorio:** https://github.com/danielmarulandalvarez02/sistema-alerta-proximidad-ordenes-judiciales
